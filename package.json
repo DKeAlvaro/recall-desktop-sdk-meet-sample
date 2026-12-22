@@ -1,0 +1,28 @@
+{
+  "name": "recall-desktop-sdk-meet-sample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electron sample for Recall.ai's Desktop Recording SDK: record a Google Meet meeting with Raw Media, track it with webhooks, and show the diarized transcript.",
+  "author": "Álvaro Menéndez Ros",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "postinstall": "install-electron",
+    "start": "electron .",
+    "tunnel": "node scripts/tunnel.js",
+    "test-webhook": "node scripts/test-webhook.js"
+  },
+  "dependencies": {
+    "@recallai/desktop-sdk": "2.0.50"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  },
+  "allowScripts": {
+    "@recallai/desktop-sdk": true
+  }
+}

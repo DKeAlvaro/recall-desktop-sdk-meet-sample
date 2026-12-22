@@ -1,0 +1,222 @@
+/* Dark only, in grays. Red is recording or an error, and amber is only for Legacy capture. */
+:root {
+  color-scheme: dark;
+  --background: #111;
+  --line: #2a2a2a;
+  --text: #ededed;
+  --muted: #8f8f8f;
+  --red: #f2555a;
+  --amber: #e5a84b;
+  font: 15px/1.5 system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
+}
+[hidden] {
+  display: none !important;
+}
+body, p, h1, ul, ol {
+  margin: 0;
+}
+ol {
+  padding: 0;
+  list-style: none;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ---- Buttons ---- */
+
+/* One white button for the next step. Once the recording is ready, no step is required. */
+button {
+  height: 38px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #111;
+  background: var(--text);
+  transition: background-color .12s, color .12s;
+}
+button:hover:not(:disabled) {
+  background: #fff;
+}
+button:active:not(:disabled) {
+  background: #cfcfcf;
+}
+button:disabled {
+  opacity: .5;
+}
+[data-layout="result"] button {
+  color: var(--text);
+  background: #2b2b2b;
+}
+[data-layout="result"] button:hover:not(:disabled) {
+  background: #383838;
+}
+:focus-visible {
+  outline: 2px solid #6b6b6b;
+  outline-offset: 2px;
+}
+
+/* ---- Status: in the middle until the recording is ready, then a bar at the top ---- */
+
+#status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+}
+h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+[data-tone="live"] h1::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+[data-tone="busy"] #status-title {
+  animation: pulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to { opacity: .5; }
+}
+[data-tone="error"] #status-title {
+  color: var(--red);
+}
+#capture-mode {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+#capture-mode[data-mode="legacy-capture"] {
+  color: var(--amber);
+}
+#status-detail, #meeting-url, #problems, #notice {
+  max-width: 60ch;
+  text-wrap: balance;
+  color: var(--muted);
+}
+/* URLs, IDs, and error text can be one long unbroken string. */
+#meeting-url, #problems, .cause, #notice {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#problems {
+  padding-left: 18px;
+  text-align: left;
+}
+.cause {
+  max-width: 80ch;
+  max-height: 6em;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: var(--red);
+}
+#actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* The bar: the title and the buttons share the first line, and any text goes below them. */
+[data-layout="result"] #status {
+  flex-flow: row wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+[data-layout="result"] #status > * {
+  order: 2;
+  flex-basis: 100%;
+  max-width: none;
+  text-wrap: wrap;
+}
+[data-layout="result"] #status > h1 {
+  order: 0;
+  flex: 1;
+  font-size: 15px;
+}
+[data-layout="result"] #actions {
+  order: 1;
+  flex: none;
+  margin: 0;
+}
+[data-layout="result"] #status-detail {
+  font-size: 13px;
+}
+[data-layout="result"] button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+/* ---- Video and transcript ---- */
+
+/* The video and the transcript share a centered column, however wide the window is. */
+#video {
+  flex: none;
+  align-self: center;
+  max-width: min(100% - 40px, 640px);
+  max-height: 35vh;
+  margin-top: 16px;
+  border-radius: 8px;
+}
+/* The transcript is the part that scrolls, so the bar and the video stay put. */
+#transcript {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px max(20px, (100% - 640px) / 2) 4px;
+}
+#transcript li:not(.empty) {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 72ch);
+  margin-bottom: 16px;
+}
+.speaker {
+  grid-column: 2;
+  font-weight: 600;
+}
+.time {
+  grid-area: 1 / 1;
+  font-size: 13px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.words {
+  grid-column: 2;
+  overflow-wrap: anywhere;
+  color: #b4b4b4;
+}
+.time, .empty {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
